@@ -69,6 +69,10 @@ To undo this action, use 'ef migrations remove' or 'dotnet ef migrations remove 
 dotnet ef database update
 dotnet ef database drop
 
+ng generate environments
+
+ng g s members --skip-tests
+
 <!-- Json generator for seeding sample -->
 
 https://json-generator.com
