@@ -1,0 +1,38 @@
+import { Component, OnInit } from '@angular/core';
+import { User } from '../../_models/user';
+import { Member } from '../../_models/member';
+import { AccountService } from '../../_services/account.service';
+import { MembersService } from '../../_services/members.service';
+import { take } from 'rxjs';
+
+@Component({
+  imports: [],
+  selector: 'app-member-edit',
+  styleUrl: './member-edit.css',
+  templateUrl: './member-edit.html',
+})
+export class MemberEdit implements OnInit {
+  member!: Member;
+  user!: User;
+
+  constructor(
+    private accountService: AccountService,
+    private memberService: MembersService,
+  ) {
+    this.accountService.currentUser$.pipe(take(1)).subscribe({
+      next: (user) => {
+        if (user) this.user = user;
+      },
+    });
+  }
+
+  ngOnInit(): void {
+    this.loadMember();
+  }
+
+  loadMember() {
+    this.memberService
+      .getMember(this.user?.username)
+      .subscribe({ next: (member) => (this.member = member) });
+  }
+}
