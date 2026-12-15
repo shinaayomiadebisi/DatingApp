@@ -1,16 +1,19 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { map, tap } from 'rxjs/operators';
+import { inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { User } from '../_models/user';
-import { ReplaySubject } from 'rxjs';
+import { BehaviorSubject, map, ReplaySubject } from 'rxjs';
+import { environment } from '../../environments/environment.development';
+import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AccountService {
-  baseUrl = 'http://localhost:5000/api/';
-  // private currentUserSource = new BehaviorSubject<User | null>(null);
-  private currentUserSource = new ReplaySubject<User | null>(1);
+  private platformId = inject(PLATFORM_ID);
+
+  baseUrl = environment.apiUrl;
+  private currentUserSource = new BehaviorSubject<User | null>(null);
+  // private currentUserSource = new ReplaySubject<User | null>(1);
   currentUser$ = this.currentUserSource.asObservable();
 
   constructor(private http: HttpClient) {}
@@ -40,10 +43,16 @@ export class AccountService {
   }
 
   setCurrentUser(user: User) {
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem('user', JSON.stringify(user));
+    }
     this.currentUserSource.next(user);
   }
 
   logout() {
-    localStorage.removeItem('user');
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.removeItem('user');
+    }
+    this.currentUserSource.next(null);
   }
 }
