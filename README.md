@@ -73,6 +73,8 @@ ng generate environments
 
 ng g s members --skip-tests
 
+ng g interceptor jwt --skit-tests
+
 <!-- Json generator for seeding sample -->
 
 https://json-generator.com
