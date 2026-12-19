@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { User } from '../../_models/user';
 import { Member } from '../../_models/member';
 import { AccountService } from '../../_services/account.service';
@@ -14,6 +14,7 @@ import { take } from 'rxjs';
 export class MemberEdit implements OnInit {
   member!: Member;
   user!: User;
+  private cdr = inject(ChangeDetectorRef);
 
   constructor(
     private accountService: AccountService,
@@ -31,8 +32,11 @@ export class MemberEdit implements OnInit {
   }
 
   loadMember() {
-    this.memberService
-      .getMember(this.user?.username)
-      .subscribe({ next: (member) => (this.member = member) });
+    this.memberService.getMember(this.user?.username).subscribe({
+      next: (member) => {
+        this.member = member;
+        this.cdr.markForCheck();
+      },
+    });
   }
 }
