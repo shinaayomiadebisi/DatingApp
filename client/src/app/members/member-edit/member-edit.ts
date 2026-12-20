@@ -4,6 +4,7 @@ import { Member } from '../../_models/member';
 import { AccountService } from '../../_services/account.service';
 import { MembersService } from '../../_services/members.service';
 import { take } from 'rxjs';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   imports: [],
@@ -19,6 +20,7 @@ export class MemberEdit implements OnInit {
   constructor(
     private accountService: AccountService,
     private memberService: MembersService,
+    private toastr: ToastrService,
   ) {
     this.accountService.currentUser$.pipe(take(1)).subscribe({
       next: (user) => {
@@ -38,5 +40,10 @@ export class MemberEdit implements OnInit {
         this.cdr.markForCheck();
       },
     });
+  }
+
+  updateMember() {
+    console.log(this.member);
+    this.toastr.success('Profile updated successfully');
   }
 }
