@@ -13,10 +13,11 @@ import { Nav } from './nav/nav';
 import { User } from './_models/user';
 import { AccountService } from './_services/account.service';
 import { Home } from './home/home';
+import { NgxSpinnerModule } from 'ngx-spinner';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Nav, Home],
+  imports: [RouterOutlet, Nav, Home, NgxSpinnerModule],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.css',
