@@ -1,7 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
-import { ToastrModule } from 'ngx-toastr';
+import { ToastrModule } from 'ngx-notitia';
+import { TabsModule } from 'ngx-bootstrap/tabs';
 
 @NgModule({
   declarations: [],
@@ -10,7 +11,8 @@ import { ToastrModule } from 'ngx-toastr';
     BsDropdownModule,
     BsDropdownModule,
     ToastrModule.forRoot({ positionClass: 'toast-bottom-right' }),
+    TabsModule,
   ],
-  exports: [BsDropdownModule, ToastrModule],
+  exports: [BsDropdownModule, ToastrModule, TabsModule],
 })
 export class SharedModule {}
