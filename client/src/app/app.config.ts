@@ -18,6 +18,7 @@ import { errorInterceptor } from './_interceptors/error-interceptor';
 import { jwtInterceptor } from './_interceptors/jwt-interceptor';
 import { TabsModule } from 'ngx-bootstrap/tabs';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
+import { loadingInterceptor } from './_interceptors/loading-interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -25,7 +26,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideAnimationsAsync(),
     // provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
-    provideHttpClient(withInterceptors([jwtInterceptor, errorInterceptor])),
+    provideHttpClient(withInterceptors([jwtInterceptor, errorInterceptor, loadingInterceptor])),
     provideToastr({
       positionClass: 'toast-bottom-right',
     }),
