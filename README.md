@@ -75,6 +75,9 @@ ng g s members --skip-tests
 
 ng g interceptor jwt --skit-tests
 
+ng g guard prevent-unsaved-changes --skip-tests
+canDeactivate
+
 <!-- Json generator for seeding sample -->
 
 https://json-generator.com
